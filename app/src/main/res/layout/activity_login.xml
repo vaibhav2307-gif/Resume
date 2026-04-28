@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/loginContainer"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#000000"
+    android:padding="24dp">
+
+    <!-- Main Login View -->
+    <LinearLayout
+        android:id="@+id/mainLoginView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:gravity="center_horizontal">
+
+        <!-- Fire Animation Icon -->
+        <TextView
+            android:id="@+id/logoText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="80dp"
+            android:text="🔥"
+            android:textSize="80sp" />
+
+        <TextView
+            android:id="@+id/titleText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="ResumeOnFire"
+            android:textColor="#FFFFFF"
+            android:textSize="32sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/subtitleText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Login to start the roast."
+            android:textColor="#AAAAAA"
+            android:textSize="16sp" />
+
+        <!-- Google Login -->
+        <Button
+            android:id="@+id/googleLoginBtn"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:layout_marginTop="48dp"
+            android:backgroundTint="#FFFFFF"
+            android:text="Continue with Google"
+            android:textColor="#000000"
+            android:textAllCaps="false" />
+
+        <!-- Phone Login -->
+        <Button
+            android:id="@+id/phoneLoginBtn"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:layout_marginTop="12dp"
+            android:backgroundTint="#333333"
+            android:text="Continue with Phone"
+            android:textColor="#FFFFFF"
+            android:textAllCaps="false" />
+
+        <!-- Email Login -->
+        <Button
+            android:id="@+id/emailLoginBtn"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:layout_marginTop="12dp"
+            android:backgroundTint="#FF5722"
+            android:text="Continue with Email"
+            android:textColor="#000000"
+            android:textAllCaps="false" />
+    </LinearLayout>
+
+    <!-- Google Input View (Hidden Initially) -->
+    <LinearLayout
+        android:id="@+id/googleInputView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:gravity="center_horizontal">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Google Login"
+            android:textColor="#FFFFFF"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="24dp"/>
+
+        <EditText
+            android:id="@+id/googleEmail"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Email ID"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#777777"
+            android:inputType="textEmailAddress"
+            android:backgroundTint="#FFFFFF"
+            android:importantForAutofill="no"/>
+
+        <EditText
+            android:id="@+id/googlePassword"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Password"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#777777"
+            android:inputType="textPassword"
+            android:backgroundTint="#FFFFFF"
+            android:layout_marginTop="12dp"
+            android:importantForAutofill="no"/>
+
+        <Button
+            android:id="@+id/googleSubmitBtn"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:layout_marginTop="24dp"
+            android:backgroundTint="#FFFFFF"
+            android:text="Login"
+            android:textColor="#000000" />
+    </LinearLayout>
+
+    <!-- Phone Input View (Hidden Initially) -->
+    <LinearLayout
+        android:id="@+id/phoneInputView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:gravity="center_horizontal">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Phone Login"
+            android:textColor="#FFFFFF"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="24dp"/>
+
+        <EditText
+            android:id="@+id/phoneNumber"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="10 Digit Phone Number"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#777777"
+            android:inputType="phone"
+            android:maxLength="10"
+            android:backgroundTint="#FFFFFF"
+            android:importantForAutofill="no"/>
+
+        <EditText
+            android:id="@+id/otpInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Enter OTP"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#777777"
+            android:inputType="number"
+            android:maxLength="6"
+            android:backgroundTint="#FFFFFF"
+            android:layout_marginTop="12dp"
+            android:visibility="gone"
+            android:importantForAutofill="no"/>
+
+        <Button
+            android:id="@+id/phoneSubmitBtn"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:layout_marginTop="24dp"
+            android:backgroundTint="#333333"
+            android:text="Send OTP"
+            android:textColor="#FFFFFF" />
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

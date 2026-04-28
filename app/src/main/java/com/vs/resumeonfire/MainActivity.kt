@@ -1,8 +1,11 @@
 package com.vs.resumeonfire
 
+import android.content.Intent
+import android.media.MediaPlayer
 import android.os.Bundle
 import android.widget.*
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.app.AppCompatDelegate
 import java.util.Locale
 
 class MainActivity : AppCompatActivity() {
@@ -12,6 +15,7 @@ class MainActivity : AppCompatActivity() {
     lateinit var output: TextView
     lateinit var toneGroup: RadioGroup
     lateinit var roastBtn: Button
+    lateinit var settingsBtn: ImageButton
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -22,6 +26,33 @@ class MainActivity : AppCompatActivity() {
         output = findViewById(R.id.output)
         toneGroup = findViewById(R.id.toneGroup)
         roastBtn = findViewById(R.id.roastBtn)
+        settingsBtn = findViewById(R.id.settingsBtn)
+
+        settingsBtn.setOnClickListener { view ->
+            val popup = PopupMenu(this, view)
+            popup.menu.add("Toggle Theme")
+            popup.menu.add("Logout")
+            
+            popup.setOnMenuItemClickListener { item ->
+                when (item.title) {
+                    "Toggle Theme" -> {
+                        val currentMode = AppCompatDelegate.getDefaultNightMode()
+                        if (currentMode == AppCompatDelegate.MODE_NIGHT_YES) {
+                            AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
+                        } else {
+                            AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
+                        }
+                    }
+                    "Logout" -> {
+                        playSound()
+                        startActivity(Intent(this, LoginActivity::class.java))
+                        finish()
+                    }
+                }
+                true
+            }
+            popup.show()
+        }
 
         roastBtn.setOnClickListener {
             val resume = resumeInput.text.toString()
@@ -41,6 +72,16 @@ class MainActivity : AppCompatActivity() {
 
             val result = roastResume(resume, role, tone)
             output.text = result
+        }
+    }
+
+    private fun playSound() {
+        try {
+            val mediaPlayer = MediaPlayer.create(this, R.raw.login_sound)
+            mediaPlayer?.setOnCompletionListener { it.release() }
+            mediaPlayer?.start()
+        } catch (e: Exception) {
+            e.printStackTrace()
         }
     }
 

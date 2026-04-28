@@ -1,107 +1,127 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:background="#000000"
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="#000000">
 
-    <LinearLayout
-        android:orientation="vertical"
-        android:padding="20dp"
+    <ImageButton
+        android:id="@+id/settingsBtn"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_alignParentEnd="true"
+        android:layout_alignParentTop="true"
+        android:layout_margin="16dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="Settings"
+        android:src="@drawable/ic_settings"
+        app:tint="#FFFFFF" />
+
+    <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="match_parent"
+        android:layout_below="@id/settingsBtn"
+        android:layout_marginTop="-16dp">
 
-        <!-- Title -->
-        <TextView
-            android:text="Your resume, on fire."
-            android:textColor="#FFFFFF"
-            android:textSize="26sp"
-            android:textStyle="bold"
-            android:layout_marginBottom="16dp"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"/>
-
-        <!-- Tone -->
-        <TextView
-            android:text="Tone"
-            android:textColor="#AAAAAA"
-            android:layout_marginBottom="8dp"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"/>
-
-        <RadioGroup
-            android:id="@+id/toneGroup"
-            android:orientation="horizontal"
+        <LinearLayout
+            android:orientation="vertical"
+            android:padding="20dp"
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
 
-            <RadioButton
-                android:id="@+id/savage"
-                android:text="🔥 Savage"
-                android:textColor="#FF5722"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"/>
-
-            <RadioButton
-                android:id="@+id/balanced"
-                android:text="🙂 Balanced"
+            <!-- Title -->
+            <TextView
+                android:text="Your resume, on fire."
                 android:textColor="#FFFFFF"
+                android:textSize="26sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="16dp"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"/>
 
-            <RadioButton
-                android:id="@+id/pro"
-                android:text="💼 Pro"
+            <!-- Tone -->
+            <TextView
+                android:text="Tone"
+                android:textColor="#AAAAAA"
+                android:layout_marginBottom="8dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+
+            <RadioGroup
+                android:id="@+id/toneGroup"
+                android:orientation="horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <RadioButton
+                    android:id="@+id/savage"
+                    android:text="🔥 Savage"
+                    android:textColor="#FF5722"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"/>
+
+                <RadioButton
+                    android:id="@+id/balanced"
+                    android:text="🙂 Balanced"
+                    android:textColor="#FFFFFF"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"/>
+
+                <RadioButton
+                    android:id="@+id/pro"
+                    android:text="💼 Pro"
+                    android:textColor="#FFFFFF"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"/>
+            </RadioGroup>
+
+            <!-- Target Role -->
+            <EditText
+                android:id="@+id/targetRole"
+                android:hint="Target role (optional)"
                 android:textColor="#FFFFFF"
-                android:layout_width="wrap_content"
+                android:textColorHint="#777777"
+                android:backgroundTint="#FF5722"
+                android:layout_marginTop="16dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textPersonName"
+                android:importantForAutofill="no" />
+
+            <!-- Resume Input -->
+            <EditText
+                android:id="@+id/resumeInput"
+                android:hint="Paste your resume..."
+                android:textColor="#FFFFFF"
+                android:textColorHint="#777777"
+                android:minHeight="150dp"
+                android:gravity="top"
+                android:backgroundTint="#FF5722"
+                android:layout_marginTop="16dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textMultiLine"
+                android:importantForAutofill="no" />
+
+            <!-- Button -->
+            <Button
+                android:id="@+id/roastBtn"
+                android:text="ROAST MY RESUME 🔥"
+                android:backgroundTint="#FF5722"
+                android:textColor="#000000"
+                android:layout_marginTop="20dp"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"/>
-        </RadioGroup>
 
-        <!-- Target Role -->
-        <EditText
-            android:id="@+id/targetRole"
-            android:hint="Target role (optional)"
-            android:textColor="#FFFFFF"
-            android:textColorHint="#777777"
-            android:backgroundTint="#FF5722"
-            android:layout_marginTop="16dp"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:inputType="textPersonName"
-            android:importantForAutofill="no" />
+            <!-- Output -->
+            <TextView
+                android:id="@+id/output"
+                android:textColor="#FFFFFF"
+                android:layout_marginTop="20dp"
+                android:textSize="16sp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"/>
 
-        <!-- Resume Input -->
-        <EditText
-            android:id="@+id/resumeInput"
-            android:hint="Paste your resume..."
-            android:textColor="#FFFFFF"
-            android:textColorHint="#777777"
-            android:minHeight="150dp"
-            android:gravity="top"
-            android:backgroundTint="#FF5722"
-            android:layout_marginTop="16dp"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:inputType="textMultiLine"
-            android:importantForAutofill="no" />
-
-        <!-- Button -->
-        <Button
-            android:id="@+id/roastBtn"
-            android:text="ROAST MY RESUME 🔥"
-            android:backgroundTint="#FF5722"
-            android:textColor="#000000"
-            android:layout_marginTop="20dp"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"/>
-
-        <!-- Output -->
-        <TextView
-            android:id="@+id/output"
-            android:textColor="#FFFFFF"
-            android:layout_marginTop="20dp"
-            android:textSize="16sp"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"/>
-
-    </LinearLayout>
-</ScrollView>
+        </LinearLayout>
+    </ScrollView>
+</RelativeLayout>
